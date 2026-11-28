@@ -7,9 +7,9 @@ import { withBasePath } from "@/lib/site-path";
 import { cn } from "@/lib/utils";
 
 const photos = [
-  { id: "cat", src: "about-charlie.png", alt: "Charlie, an orange and white cat resting on a chair" },
-  { id: "cafe", src: "about-cafe.jpeg", alt: "Coffee and cake on a café table" },
-  { id: "portrait", src: "about-profile.jpeg", alt: "Portrait of Katherine Wong" },
+  { id: "cat", src: "about-charlie.avif", alt: "Charlie, an orange and white cat resting on a chair" },
+  { id: "cafe", src: "about-cafe.avif", alt: "Coffee and cake on a café table" },
+  { id: "portrait", src: "about-profile.avif", alt: "Portrait of Katherine Wong" },
 ] as const;
 
 const decorations = {
