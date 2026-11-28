@@ -1,0 +1,94 @@
+.footer {
+  padding: clamp(2.75rem, 5vw, 4.75rem) clamp(1.125rem, 5vw, 4rem) 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--highlight) 48%, var(--bg-page));
+  color: var(--text-heading);
+}
+
+.artwork {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin: 0 auto clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.butterfly {
+  --row-height: 1.2em;
+  width: 72ch;
+  height: calc(29 * var(--row-height));
+  overflow: hidden;
+  color: #285680;
+  font: 400 clamp(5.75px, 1.85vw, 10.25px) / 1.2 var(--font-mono);
+}
+
+.frame {
+  height: calc(29 * var(--row-height));
+  margin: 0;
+  font: inherit;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.motionControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  color: #365673;
+  font: 400 0.7rem / 1.4 var(--font-mono);
+  cursor: pointer;
+}
+
+.motionControl input {
+  appearance: auto;
+  accent-color: #365673;
+}
+
+.footerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font: 400 clamp(0.7rem, 1.1vw, 0.82rem) / 1.4 var(--font-mono);
+}
+
+.footerBar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
+
+.footerBar a:hover,
+.footerBar a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frames {
+    animation: flutter 900ms steps(5, jump-none) infinite alternate;
+  }
+
+  .artwork:has(.motionControl input:checked) .frames {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionControl {
+    display: none;
+  }
+}
+
+@keyframes flutter {
+  to {
+    transform: translateY(-80%);
+  }
+}

@@ -4,29 +4,29 @@ import { TelescopeIcon } from "@/components/icons";
 const CARDS = [
   {
     eyebrow: "01",
-    title: "Strategic Design",
-    desc: "Every design decision connects to business goals, supporting activation, growth, and readiness for the next stage of funding.",
+    title: "Design Strategy",
+    desc: "I connect design decisions to business goals, from helping new users get started to supporting growth and fundraising.",
     Icon: TelescopeIcon,
     accent: "var(--accent)",
   },
   {
     eyebrow: "02",
-    title: "Startup Speed",
-    desc: "I move at startup speed. Fast iterations, clear deliverables, and a process that keeps work moving forward quickly.",
+    title: "Fast Iteration",
+    desc: "I share work early, use feedback to refine it and give teams clear handoffs.",
     Icon: RocketIcon,
     accent: "var(--text-heading)",
   },
   {
     eyebrow: "03",
-    title: "End-to-End Craft",
-    desc: "From brand and UX to high-fidelity UI and pitch decks, projects are taken from zero through to launch.",
+    title: "Idea to Launch",
+    desc: "I take ideas from early concepts to launch, working across brand, UX, UI and pitch decks.",
     Icon: GoalIcon,
     accent: "var(--accent)",
   },
   {
     eyebrow: "04",
     title: "AI in Design",
-    desc: "I integrate AI into the design process to accelerate ideation, support rapid testing, and validate user flows before development.",
+    desc: "I use AI to explore ideas and prototype flows so I can test them before development.",
     Icon: BrainCircuitIcon,
     accent: "var(--text-heading)",
   },
@@ -36,7 +36,7 @@ export function WhatIBring() {
   return (
     <section className="mx-auto w-full max-w-[1273px] px-6 py-24">
       <div className="mx-auto max-w-[720px] text-center">
-        <p className="eyebrow mb-4">{"// Values"}</p>
+        <p className="eyebrow mb-4">{"// How I work"}</p>
         <h2 className="font-serif text-[clamp(36px,5vw,64px)] tracking-[-2px] text-[var(--text-heading)]">
           What I bring to{" "}
           <span className="whitespace-nowrap">
@@ -44,7 +44,7 @@ export function WhatIBring() {
           </span>
         </h2>
         <p className="mt-4 text-[17px] leading-[1.5] text-[var(--text-body)]">
-          Design strengths shaped through fast-moving, product-focused work.
+          How I work with startup teams when there’s a lot to figure out and little time to do it.
         </p>
       </div>
 

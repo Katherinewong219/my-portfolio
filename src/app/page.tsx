@@ -1,23 +1,17 @@
-import { Nav } from "@/components/sections/Nav";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { Hero } from "@/components/sections/Hero";
-import { SneakPeekMarquee } from "@/components/sections/SneakPeekMarquee";
+import { Nav } from "@/components/sections/Nav";
 import { WorksGrid } from "@/components/sections/WorksGrid";
-import { WhatIBring } from "@/components/sections/WhatIBring";
-import { BehindTheCanvas } from "@/components/sections/BehindTheCanvas";
-import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main className="flex flex-col">
+      <main className="flow-root">
         <Hero />
-        <SneakPeekMarquee />
         <WorksGrid />
-        <WhatIBring />
-        <BehindTheCanvas />
+        <AboutSection />
       </main>
-      <Footer />
     </>
   );
 }

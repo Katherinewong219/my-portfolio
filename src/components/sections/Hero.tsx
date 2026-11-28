@@ -1,136 +1,156 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { MousePointer2Icon } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { withBasePath } from "@/lib/site-path";
+import styles from "./Hero.module.css";
 
-const TAGLINE = "Welcome to my design world!";
-const ARC_TEXT =
-  "✦ User Experience ✦ User Interface ✦ Innovative Design Solutions ✦ Seamless Interactions ✦ Creative Problem-Solving ✦ Prototyping";
-const ARC_PATH_LENGTH = Math.round(2 * Math.PI * 270);
-const ARC_END_PADDING = 4;
+const lines = ["Hello,", "I'm Katherine!"] as const;
+const heading = lines.join(" ");
 
 export function Hero() {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const [typed, setTyped] = useState(heading.length);
+
+  useLayoutEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let animations: Animation[] = [];
+    let timer: number;
+    function stop() {
+      window.clearTimeout(timer);
+      animations.forEach((animation) => animation.cancel());
+      animations = [];
+    }
+
+    const play = () => {
+      stop();
+      if (!motion.matches) return;
+
+      const bounds = canvas.getBoundingClientRect();
+      const stickers = Array.from(canvas.querySelectorAll<HTMLElement>(".hero-sticker"));
+      const destinations = stickers.map((sticker) => sticker.getBoundingClientRect());
+      const flight = 850;
+      const stagger = 35;
+      stickers.forEach((sticker, index) => {
+        const rect = destinations[index];
+        const x = bounds.left + bounds.width / 2 - rect.left - rect.width / 2;
+        const y = bounds.top + bounds.height / 2 - rect.top - rect.height / 2;
+        animations.push(sticker.animate([
+          { transform: `translate(${x}px, ${y}px) scale(0.25)`, opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ], {
+          duration: flight, delay: index * stagger, fill: "backwards",
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        }));
+        animations.push(sticker.animate([
+          { transform: "translateY(0)" },
+          { transform: `translateY(${index % 2 ? 3 : -4}px)` },
+        ], {
+          duration: 1900 + (index % 4) * 240, direction: "alternate", iterations: Infinity,
+          delay: flight + (stickers.length - 1) * stagger, easing: "ease-in-out",
+        }));
+      });
+
+      let count = 0;
+      const typeNext = () => {
+        setTyped(count);
+        if (count === heading.length) return;
+        const last = heading[count - 1];
+        const delay = count === 0 ? 180 : last === "," ? 300 : 55 + ((count * 37) % 70);
+        count += 1;
+        timer = window.setTimeout(typeNext, delay);
+      };
+      typeNext();
+    };
+
+    play();
+    motion.addEventListener("change", play);
+    return () => {
+      stop();
+      motion.removeEventListener("change", play);
+    };
+  }, []);
+
   return (
-    <section className="relative mx-auto -mt-6 flex h-[420px] w-full max-w-[1273px] flex-col items-center justify-center overflow-hidden px-6 py-10 text-center md:-mt-10 md:h-[720px] md:py-6">
-      {/* Decorative arc text — slowly rotating SVG */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(86vw,360px)] w-[min(86vw,360px)] -translate-x-1/2 -translate-y-1/2 md:h-[623px] md:w-[623px]"
-        aria-hidden
-      >
-        <svg
-          viewBox="0 0 623 623"
-          className="h-full w-full animate-spin-slow opacity-70"
-          style={{ animationDuration: "60s" }}
-        >
-          <defs>
-            <path
-              id="arc"
-              d="M 311.5,311.5 m -270,0 a 270,270 0 1,1 540,0 a 270,270 0 1,1 -540,0"
-            />
-          </defs>
-          <text
-            fill="var(--text-strong)"
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "16px",
-              letterSpacing: "0.18em",
-            }}
-          >
-            <textPath
-              href="#arc"
-              startOffset="0"
-              textLength={ARC_PATH_LENGTH - ARC_END_PADDING}
-              lengthAdjust="spacing"
-            >
-              {ARC_TEXT}
-            </textPath>
-          </text>
-        </svg>
-      </div>
-
-      {/* Floating photo cards */}
-      <FloatingPhoto
-        src="/images/hero-1.jpg"
-        alt=""
-        className="absolute left-[5%] top-[9%] h-[118px] w-[92px] md:left-[6%] md:top-[12%] md:h-[252px] md:w-[198px]"
-        rot={-6}
-      />
-      <FloatingPhoto
-        src="/images/hero-2.png"
-        alt=""
-        className="absolute right-[5%] top-[12%] h-[98px] w-[72px] md:right-[8%] md:top-[12%] md:h-[216px] md:w-[160px]"
-        rot={5}
-      />
-      <FloatingPhoto
-        src="/images/hero-3.jpg"
-        alt=""
-        className="absolute bottom-[10%] left-[7%] h-[64px] w-[90px] md:bottom-[10%] md:left-[10%] md:h-[130px] md:w-[183px]"
-        rot={4}
-      />
-      <FloatingPhoto
-        src="/images/hero-4.jpg"
-        alt=""
-        className="absolute bottom-[14%] right-[8%] h-[54px] w-[76px] md:bottom-[14%] md:right-[12%] md:h-[101px] md:w-[142px]"
-        rot={-5}
-      />
-
-      <motion.h1
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 max-w-[820px] text-center font-serif text-[clamp(40px,7vw,80px)] leading-[1.1] tracking-[-2px] text-[var(--text-heading)]"
-      >
-        Product <span className="block italic">Designer</span>
-      </motion.h1>
-
-      <div className="relative z-10 mt-6 flex h-[26px] items-center overflow-hidden">
-        {TAGLINE.split("").map((ch, i) => (
-          <motion.span
-            key={i}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{
-              duration: 0.5,
-              delay: 0.4 + i * 0.025,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="font-mono text-[15px] text-[var(--text-strong)] whitespace-pre"
-          >
-            {ch}
-          </motion.span>
-        ))}
+    <section className="portfolio-hero" aria-labelledby="portfolio-title">
+      <div ref={canvasRef} className={`portfolio-hero-canvas ${styles.canvas}`}>
+        <h1 id="portfolio-title" className="portfolio-title" aria-label={heading}>
+          {lines.map((line, index) => {
+            const start = index === 0 ? 0 : lines[0].length + 1;
+            const length = Math.max(0, typed - start);
+            const cursor = typed >= start && typed <= start + line.length;
+            return (
+              <span key={line} className={styles.line} aria-hidden="true">
+                <span className={cursor ? styles.cursor : undefined}>{line.slice(0, length)}</span>
+                <span className={styles.remaining}>{line.slice(length)}</span>
+              </span>
+            );
+          })}
+        </h1>
+        <div className={`hero-sticker ${styles.pinkSelection}`} aria-hidden="true">
+          <Sticker file="pink-selection" />
+        </div>
+        <div className="hero-sticker hero-spec" aria-hidden="true">
+          Design Spec
+        </div>
+        <div className="hero-sticker hero-type" aria-hidden="true">
+          Aa
+        </div>
+        <div className="hero-sticker hero-avatar" aria-hidden="true">
+          <Sticker file="girl" />
+        </div>
+        <div className="hero-sticker hero-nib" aria-hidden="true">
+          <Sticker file="nib" />
+        </div>
+        <div className="hero-sticker hero-grid" aria-hidden="true">
+          <Sticker file="grid" />
+          <span className={`hero-cursor-label hero-auto-layout ${styles.cursorLabel}`}><MousePointer2Icon />Auto layout</span>
+        </div>
+        <div className="hero-sticker hero-asterisk" aria-hidden="true">
+          <Sticker file="asterisk" />
+        </div>
+        <div className="hero-sticker hero-folder">
+          <Sticker file="folder" />
+          <p>Product designer</p>
+        </div>
+        <div className="hero-sticker hero-flower" aria-hidden="true">
+          <Sticker file="flower" />
+          <span className={`hero-cursor-label hero-cell-padding ${styles.cursorLabel}`}><MousePointer2Icon />Table cell padding</span>
+        </div>
+        <div className="hero-sticker hero-selection" aria-hidden="true">
+          <Sticker file="selection" />
+        </div>
       </div>
     </section>
   );
 }
 
-function FloatingPhoto({
-  src,
-  alt,
-  className,
-  rot,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  rot: number;
-}) {
+const stickerSizes = {
+  "pink-selection": [900, 710],
+  girl: [202, 223],
+  nib: [262, 305],
+  asterisk: [404, 404],
+  folder: [126, 106],
+  flower: [312, 314],
+  selection: [650, 247],
+  grid: [512, 512],
+} as const;
+
+function Sticker({ file }: { file: keyof typeof stickerSizes }) {
+  const [width, height] = stickerSizes[file];
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9, rotate: rot }}
-      animate={{ opacity: 1, scale: 1, rotate: rot }}
-      transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={`overflow-hidden rounded-[8px] shadow-[0_10px_30px_rgba(0,0,0,0.08)] ${className}`}
-      style={{ ["--rot" as never]: `${rot}deg` }}
-    >
-      <Image
-        src={withBasePath(src)}
-        alt={alt}
-        fill
-        sizes="(min-width: 768px) 220px, 50vw"
-        className="object-cover"
-      />
-    </motion.div>
+    <Image
+      src={withBasePath(`/images/portfolio/hero-${file}.webp`)}
+      alt=""
+      width={width}
+      height={height}
+      loading="eager"
+      draggable={false}
+      className="h-auto w-full select-none"
+    />
   );
 }

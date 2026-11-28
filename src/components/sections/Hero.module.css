@@ -1,0 +1,57 @@
+.canvas > :global(.hero-sticker),
+.canvas > h1:global(.portfolio-title) {
+  animation: none;
+}
+
+.line {
+  display: block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .remaining {
+    visibility: hidden;
+  }
+
+  .cursor {
+    position: relative;
+    display: inline-block;
+    height: 1lh;
+    vertical-align: top;
+  }
+
+  .cursor::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 0.05em);
+    top: 50%;
+    translate: 0 -50%;
+    width: 0.055em;
+    height: 0.92em;
+    background: #2563eb;
+    animation: blink 1s steps(1, end) infinite;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.pinkSelection {
+  top: 2%;
+  left: 18.7%;
+  width: 13.8%;
+}
+
+span.cursorLabel {
+  padding: 0.06cqw 0.42cqw;
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .pinkSelection {
+    top: 3%;
+    left: 8%;
+    width: 25%;
+  }
+}

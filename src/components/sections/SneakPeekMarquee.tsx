@@ -31,7 +31,7 @@ const SNEAK_ITEMS: SneakItem[] = [
   {
     type: "image",
     src: "/images/Compliance1.png",
-    alt: "AI compliance review case study hero",
+    alt: "AI compliance review interface",
     w: 280,
     h: 220,
     bg: "rgb(248, 232, 220)",
@@ -39,14 +39,14 @@ const SNEAK_ITEMS: SneakItem[] = [
   {
     type: "diagram",
     variant: "review",
-    alt: "Animated evidence-led review diagram",
+    alt: "Review flow from issue to evidence to action",
     w: 260,
     h: 220,
   },
   {
     type: "image",
     src: "/images/work-uPaged.png",
-    alt: "Healthcare workforce platform case study hero",
+    alt: "Healthcare staffing platform interface",
     w: 260,
     h: 220,
     bg: "rgb(238, 235, 245)",
@@ -54,14 +54,14 @@ const SNEAK_ITEMS: SneakItem[] = [
   {
     type: "diagram",
     variant: "matching",
-    alt: "Animated shift matching diagram",
+    alt: "Shift matching flow from filtering to applying",
     w: 260,
     h: 220,
   },
   {
     type: "image",
     src: "/images/work-pethealth.png",
-    alt: "Pet health app case study hero",
+    alt: "Pet health app screens",
     w: 250,
     h: 220,
     bg: "rgb(220, 233, 245)",
@@ -69,14 +69,14 @@ const SNEAK_ITEMS: SneakItem[] = [
   {
     type: "diagram",
     variant: "dashboard",
-    alt: "Animated usage dashboard diagram",
+    alt: "Energy usage dashboard with a bar chart",
     w: 280,
     h: 220,
   },
   {
     type: "image",
     src: "/images/work-talentbridge.png",
-    alt: "Energy customer portal case study hero",
+    alt: "Energy customer portal interface",
     w: 300,
     h: 220,
     bg: "rgb(235, 234, 230)",
@@ -151,8 +151,8 @@ function CarouselDiagram({
           </span>
           <span className="font-mono text-[11px] text-[var(--text-body)]">
             {variant === "review" ? "Review flow" : null}
-            {variant === "matching" ? "Match flow" : null}
-            {variant === "dashboard" ? "Usage view" : null}
+            {variant === "matching" ? "Shift matching" : null}
+            {variant === "dashboard" ? "Energy usage" : null}
           </span>
         </div>
         <span className="h-px w-12 bg-[rgba(0,22,102,0.12)]" />
