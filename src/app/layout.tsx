@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
     "Selected product design work by Katherine Wong across AI compliance, healthcare staffing, pet care and energy.",
   icons: {
+    icon: withBasePath("/favicon.ico"),
     apple: withBasePath("/seo/apple-touch-icon.png"),
   },
 };
